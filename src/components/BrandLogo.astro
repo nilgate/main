@@ -1,0 +1,35 @@
+---
+import nilgateSvg from '../assets/brand/logos/nilgate.svg?raw';
+import nilgateDbSvg from '../assets/brand/logos/nilgate-db.svg?raw';
+import nilgateWebSvg from '../assets/brand/logos/nilgate-web.svg?raw';
+import nilgateTrustSvg from '../assets/brand/logos/nilgate-trust.svg?raw';
+import nilgateOpsSvg from '../assets/brand/logos/nilgate-ops.svg?raw';
+import nilgateAiSvg from '../assets/brand/logos/nilgate-ai.svg?raw';
+import nilgateHubSvg from '../assets/brand/logos/nilgate-hub.svg?raw';
+
+interface Props {
+  name: 'main' | 'db' | 'web' | 'trust' | 'ops' | 'ai' | 'hub';
+  class?: string;
+}
+
+const { name, class: className = 'w-7 h-7' } = Astro.props;
+
+const rawMap: Record<Props['name'], string> = {
+  main: nilgateSvg,
+  db: nilgateDbSvg,
+  web: nilgateWebSvg,
+  trust: nilgateTrustSvg,
+  ops: nilgateOpsSvg,
+  ai: nilgateAiSvg,
+  hub: nilgateHubSvg,
+};
+
+// Make gradient IDs unique per icon instance so multiple inline SVGs on one page never collide
+const uid = `ng-grad-${name}-${Math.random().toString(36).slice(2, 7)}`;
+const normalized = rawMap[name]
+  .replace(/width="512" height="512"/g, 'width="100%" height="100%" aria-hidden="true" focusable="false"')
+  .replace(/id="g"/g, `id="${uid}"`)
+  .replace(/url\(#g\)/g, `url(#${uid})`);
+---
+
+<span class:list={['inline-flex items-center justify-center shrink-0', className]} set:html={normalized} />

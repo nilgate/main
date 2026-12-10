@@ -1,0 +1,95 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { formatDateVi, siteConfig } from '../lib/data';
+---
+
+<footer class="border-t border-[var(--ng-border)] bg-[var(--ng-surface)]/60">
+  <div class="mx-auto max-w-[1200px] px-5 py-14 sm:px-8">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand column -->
+      <div class="space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5 text-[var(--ng-text)] no-underline">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#0c121b] p-1 border border-[var(--ng-border)]">
+            <BrandLogo name="main" class="h-5 w-5" />
+          </span>
+          <span class="font-display text-xl font-bold">nilgate</span>
+        </a>
+        <p class="text-sm text-[var(--ng-text-muted)] leading-relaxed">
+          Cổng kiểm chứng an toàn mã nguồn mở (Apache-2.0) chạy trong CI. Giai đoạn hiện tại: <span class="font-mono text-[var(--ng-text)]">{siteConfig.stage}</span>.
+        </p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--ng-text)]">
+          Sản phẩm
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--ng-text-muted)]">
+          <li><a href="/#nhom" class="hover:text-[var(--ng-accent)] transition-colors">5 nhóm công cụ &amp; Hub</a></li>
+          <li><a href="/lo-trinh" class="hover:text-[var(--ng-accent)] transition-colors">Lộ trình M0–M9</a></li>
+          <li><a href="/#hoi-dap" class="hover:text-[var(--ng-accent)] transition-colors">Câu hỏi thường gặp</a></li>
+          <li>
+            <a href={siteConfig.github.releasesUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ng-accent)] transition-colors">
+              GitHub Releases ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Community -->
+      <div>
+        <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--ng-text)]">
+          Cộng đồng
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--ng-text-muted)]">
+          <li>
+            <a href={siteConfig.github.coreRepoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ng-accent)] transition-colors">
+              Mã nguồn GitHub ↗
+            </a>
+          </li>
+          <li>
+            <a href={siteConfig.github.discussionsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ng-accent)] transition-colors">
+              GitHub Discussions ↗
+            </a>
+          </li>
+          <li>
+            <a href={siteConfig.github.issues.proposeRule} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ng-accent)] transition-colors">
+              Đề xuất rule mới ↗
+            </a>
+          </li>
+          <li>
+            <a href={siteConfig.github.issues.falsePositive} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ng-accent)] transition-colors">
+              Báo cảnh báo nhầm ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Project & Trust -->
+      <div>
+        <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--ng-text)]">
+          Dự án &amp; Tin cậy
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--ng-text-muted)]">
+          <li><a href="/bao-mat" class="hover:text-[var(--ng-accent)] transition-colors">Mô hình an toàn</a></li>
+          <li><a href="/bao-mat#quyen-rieng-tu" class="hover:text-[var(--ng-accent)] transition-colors">Quyền riêng tư (không cookie)</a></li>
+          <li><a href="/bao-mat#gioi-thieu" class="hover:text-[var(--ng-accent)] transition-colors">Về dự án &amp; {siteConfig.maintainer.name}</a></li>
+          <li><a href="/llms.txt" class="font-mono text-xs hover:text-[var(--ng-accent)] transition-colors">/llms.txt</a> · <a href="/.well-known/security.txt" class="font-mono text-xs hover:text-[var(--ng-accent)] transition-colors">security.txt</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-[var(--ng-border)] pt-6 text-xs text-[var(--ng-text-muted)] sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © 2026 <strong class="font-semibold text-[var(--ng-text)]">nilgate</strong> · Giấy phép{' '}
+        <a href={siteConfig.licenseUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ng-accent)]">
+          {siteConfig.license}
+        </a>{' '}
+        · Duy trì bởi <a href={siteConfig.maintainer.profileAnchor} class="font-mono text-[var(--ng-text)] hover:text-[var(--ng-accent)]">{siteConfig.maintainer.name}</a>
+      </p>
+      <p class="font-mono">
+        {siteConfig.stage} · Cập nhật {formatDateVi(siteConfig.lastUpdated)}
+      </p>
+    </div>
+  </div>
+</footer>

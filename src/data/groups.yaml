@@ -1,0 +1,230 @@
+# Nguồn chuẩn duy nhất cho bảng ánh xạ ideaId -> groupId & trạng thái cấp capabilities[]
+# Khớp 01-main-site-spec-v0.1.md (v1.1.1) §4.1 và 01-plan-v0.1.md (v0.3.1)
+# Quy tắc F-33: không capability nào được mang status "available" khi chưa có introducedInRelease trong releases.json.
+
+core:
+  id: core
+  name: nilgate core
+  ideaIds: ["#89"]
+  capabilities:
+    - id: kernel-v0
+      ideaId: "#89"
+      milestone: M1
+      status: in_progress
+      introducedInRelease: null
+    - id: redact
+      ideaId: "#89"
+      milestone: M1
+      status: in_progress
+      introducedInRelease: null
+    - id: action
+      ideaId: "#89"
+      milestone: M1
+      status: in_progress
+      introducedInRelease: null
+    - id: plugin-protocol
+      ideaId: "#89"
+      milestone: M3
+      status: planned
+      introducedInRelease: null
+
+groups:
+  - id: db
+    command: nilgate db
+    code: NG-DB
+    logo: nilgate-db.svg
+    accentDark: "#38BDF8"
+    accentLight: "#0369A1"
+    accentName: Glacier Blue
+    spearhead: true
+    tagline: An toàn migration PostgreSQL/Drizzle, CatalogSnapshot và restore drill.
+    summary: >-
+      Bắt lỗi khóa bảng, xung đột journal Drizzle, DROP COLUMN còn tham chiếu trong PR
+      mà không cần kết nối database production.
+    milestones: [M1, M2, M6]
+    ideaIds: ["#142", "#143", "#86", "#144"]
+    examples:
+      - "CREATE INDEX CONCURRENTLY chạy bên trong transaction wrapper Drizzle"
+      - "DROP / RENAME cột vẫn còn tham chiếu trong drizzle/meta hoặc static TS"
+      - "Lệch đồ thị drizzle/meta/_journal.json (split-head giữa 2 PR song song)"
+    voteUrl: https://github.com/nilgate/nilgate/discussions
+    capabilities:
+      - id: db-static
+        name: Kiểm tra tĩnh migration (adapter Squawk + 3 rule Drizzle/PR diff-scoped)
+        ideaId: "#142"
+        milestone: M1
+        status: in_progress
+        introducedInRelease: null
+      - id: db-snapshot
+        name: Cảnh báo theo kích thước bảng thật bằng CatalogSnapshot đã ký
+        ideaId: "#142"
+        milestone: M2
+        status: planned
+        introducedInRelease: null
+      - id: db-drift-subset
+        name: Phát hiện drift schema SIT/Prod và tạo subset pseudonymize fail-closed
+        ideaId: "#143"
+        milestone: M6
+        status: planned
+        introducedInRelease: null
+      - id: db-explain
+        name: Kiểm tra EXPLAIN read-only trên Postgres tạm nạp thống kê (advisory)
+        ideaId: "#144"
+        milestone: M6
+        status: planned
+        introducedInRelease: null
+      - id: db-restore-drill
+        name: Restore drill kiểm chứng bản sao lưu khôi phục được với rào chắn D9
+        ideaId: "#86"
+        milestone: M6
+        status: planned
+        introducedInRelease: null
+
+  - id: web
+    command: nilgate web
+    code: NG-WEB
+    logo: nilgate-web.svg
+    accentDark: "#818CF8"
+    accentLight: "#4F46E5"
+    accentName: Indigo-Cyan
+    spearhead: false
+    tagline: Quét layout 3 viewport, font-swap CLS, hydration và gõ IME tiếng Việt.
+    summary: >-
+      Phát hiện sớm lỗi vỡ giao diện, phần tử che nút bấm và lỗi gõ tiếng Việt bằng
+      worker Playwright cô lập, che PII trên DOM trước khi chụp bằng chứng.
+    milestones: [M3, M8]
+    ideaIds: ["#79", "#80"]
+    examples:
+      - "Sticky header hoặc banner che nút hành động trên màn hình di động"
+      - "Dịch chuyển bố cục (CLS) do font-swap và lỗi điền tự động (autofill)"
+      - "Lỗi hydration và hỏng tổ hợp gõ IME tiếng Việt (Telex/VNI)"
+    voteUrl: https://github.com/nilgate/nilgate/discussions/categories/ideas
+    capabilities:
+      - id: web-layout
+        name: Quét 3 viewport, sticky trap, phần tử che nút, font-swap CLS, che PII
+        ideaId: "#79"
+        milestone: M3
+        status: planned
+        introducedInRelease: null
+      - id: web-hydration-ime
+        name: Kiểm tra lỗi hydration, IME tiếng Việt và resync WebSocket
+        ideaId: "#80"
+        milestone: M8
+        status: planned
+        introducedInRelease: null
+
+  - id: trust
+    command: nilgate trust
+    code: NG-TRUST
+    logo: nilgate-trust.svg
+    accentDark: "#10B981"
+    accentLight: "#047857"
+    accentName: Signal Emerald
+    spearhead: false
+    tagline: Giấy phép thực tế của font/icon/WASM, layer GPL/AGPL và chuỗi cung ứng.
+    summary: >-
+      Đối chiếu giấy phép thực sự nằm bên trong phụ thuộc, tách devDependencies và gắn cờ
+      GPL/AGPL hoặc trọng số mô hình không dùng thương mại theo policy.
+    milestones: [M4, M8]
+    ideaIds: ["#151", "#152", "#153"]
+    examples:
+      - "Font, icon hoặc binary WASM đổi giấy phép âm thầm giữa các phiên bản"
+      - "Layer Docker image chứa thành phần GPL/AGPL hoặc weights CC-BY-NC"
+      - "Sinh và kiểm chứng THIRD_PARTY_NOTICES.md tự động trong CI"
+    voteUrl: https://github.com/nilgate/nilgate/discussions/categories/ideas
+    capabilities:
+      - id: trust-license-layer
+        name: Kiểm giấy phép thực tế font/icon/WASM, quét layer image & sinh notices
+        ideaId: "#151"
+        milestone: M4
+        status: planned
+        introducedInRelease: null
+      - id: trust-supply-chain
+        name: Tích hợp adapter Socket/Syft kiểm tra chuỗi cung ứng
+        ideaId: "#153"
+        milestone: M8
+        status: planned
+        introducedInRelease: null
+
+  - id: ops
+    command: nilgate ops
+    code: NG-OPS
+    logo: nilgate-ops.svg
+    accentDark: "#F59E0B"
+    accentLight: "#B45309"
+    accentName: Signal Amber
+    spearhead: false
+    tagline: Kiểm tra Docker Compose, docker.sock, webhook CLI và phát hiện drift API/DOM.
+    summary: >-
+      Bắt cấu hình Docker rủi ro qua proxy lọc đường dẫn riêng biệt, kèm CLI kiểm thử
+      webhook thanh toán nội địa và theo dõi lệch hợp đồng API/DOM.
+    milestones: [M5, M8]
+    ideaIds: ["#85", "#88", "#145", "#146"]
+    examples:
+      - "Container chạy privileged, mount docker.sock hoặc mở port ngoài ý muốn"
+      - "Compose thiếu healthcheck, không giới hạn bộ nhớ dẫn tới OOM (exit 137)"
+      - "CLI kiểm thử chữ ký webhook VietQR / SePay / Stripe trên localhost"
+    voteUrl: https://github.com/nilgate/nilgate/discussions/categories/ideas
+    capabilities:
+      - id: ops-compose-proxy
+        name: Kiểm tra Compose, privileged/docker.sock qua Sanitizing Docker Proxy
+        ideaId: "#85"
+        milestone: M5
+        status: planned
+        introducedInRelease: null
+      - id: ops-webhook-cli
+        name: CLI kiểm thử webhook VietQR / SePay / Stripe trên localhost/staging
+        ideaId: "#145"
+        milestone: M8
+        status: planned
+        introducedInRelease: null
+      - id: ops-drift-watch
+        name: Phát hiện drift API/DOM với egress public-only deny-by-default
+        ideaId: "#146"
+        milestone: M8
+        status: planned
+        introducedInRelease: null
+
+  - id: ai
+    command: nilgate ai
+    code: NG-AI
+    logo: nilgate-ai.svg
+    accentDark: "#A78BFA"
+    accentLight: "#6D28D9"
+    accentName: Cyber Violet
+    spearhead: false
+    tagline: Kiểm thử ứng dụng LLM, bộ test tiếng Việt và replay hội thoại offline.
+    summary: >-
+      Chạy đánh giá prompt và xử lý tài liệu PDF trên fixture tổng hợp đã che dữ liệu
+      nhạy cảm; tuyệt đối không gọi API LLM ngoài khi chưa opt-in.
+    milestones: [M7]
+    ideaIds: ["#136", "#137", "#139", "#140", "#141", "#138"]
+    examples:
+      - "Adapter promptfoo kèm bộ kiểm thử tiếng Việt chạy hồi quy trong CI"
+      - "Replay hội thoại synthetic sau khi Kernel pre-redact toàn bộ dữ liệu gốc"
+      - "Kiểm định trích xuất văn bản PDF (pypdfium2/pdfplumber) trên fixture"
+    voteUrl: https://github.com/nilgate/nilgate/discussions/categories/ideas
+    capabilities:
+      - id: ai-eval-rag
+        name: Adapter promptfoo tiếng Việt, replay synthetic pre-redact và kiểm thử PDF
+        ideaId: "#136"
+        milestone: M7
+        status: planned
+        introducedInRelease: null
+
+hub:
+  id: hub
+  command: nilgate hub
+  code: NG-HUB
+  logo: nilgate-hub.svg
+  accentDark: "#22D3EE"
+  accentLight: "#0E7490"
+  accentName: Orbital Cyan
+  tagline: Control plane lịch sử, đa repo, policy tổ chức và Runner Agent.
+  summary: >-
+    Chỉ mở ở mốc M9 khi có nhu cầu cộng đồng rõ ràng. Runner Agent dùng mô hình kéo
+    (pull) bị giới hạn bởi Local Policy Envelope chỉ-đọc trên host. License Hub chưa
+    quyết định (O2).
+  milestones: [M9]
+  status: planned
+  voteUrl: https://github.com/nilgate/nilgate/discussions/categories/ideas

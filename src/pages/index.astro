@@ -1,0 +1,570 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import niloMascot from '../assets/brand/mascot/nilo-mascot.png';
+import {
+  faqData,
+  getDefinitionLayer2,
+  getGroupStatus,
+  groupsData,
+  milestonesData,
+  siteConfig,
+} from '../lib/data';
+
+const title = 'nilgate — Cổng kiểm chứng an toàn mã nguồn mở cho CI';
+const description =
+  'nilgate là cổng kiểm chứng an toàn mã nguồn mở (Apache-2.0) chạy trong CI, phát hiện lỗi migration PostgreSQL/Drizzle sớm và lưu báo cáo bằng chứng.';
+
+const definitionLayer2 = getDefinitionLayer2();
+
+const compactRoadmap = [
+  { id: 'M0', label: 'Nền móng & M0-Lean', kind: 'active' as const },
+  { id: 'M1', label: 'Kernel + nilgate db static', kind: 'next' as const },
+  { id: 'M2', label: 'CatalogSnapshot + /en', kind: 'planned' as const },
+  { id: 'C1', label: 'Checkpoint C1 Hai Trục', kind: 'gate' as const },
+  { id: 'M3–M5', label: 'web · trust · ops', kind: 'planned' as const },
+  { id: 'M6–M8', label: 'db mở rộng · ai · vệ tinh', kind: 'planned' as const },
+  { id: 'M9', label: 'Hub & Runner Agent', kind: 'planned' as const },
+];
+
+const trustPillars = [
+  {
+    title: 'Kiểm soát báo nhầm nghiêm ngặt',
+    detail:
+      'Rule báo nhầm lặp lại trên repo dogfood hoặc bộ benchmark 20–50 repo OSS thật bị hạ về advisory hoặc gỡ trước khi phát hành.',
+    href: '/bao-mat#gioi-thieu',
+    linkLabel: 'Nguyên tắc kiểm soát chất lượng',
+  },
+  {
+    title: 'Không cần credential production',
+    detail:
+      'Chế độ Static (M1) chỉ phân tích mã trong repo; từ M2 dùng tệp CatalogSnapshot đã ký khóa riêng để cảnh báo theo kích thước bảng thật.',
+    href: '/bao-mat#mo-hinh-an-toan',
+    linkLabel: 'Xem mô hình dữ liệu',
+  },
+  {
+    title: 'Không gửi dữ liệu ra ngoài',
+    detail:
+      'Chạy cục bộ trong CI runner của bạn, không gọi API LLM bên ngoài khi chưa opt-in. Thành phần redact cấm echo SQL literal vào log.',
+    href: '/bao-mat#mo-hinh-an-toan',
+    linkLabel: 'Chi tiết cơ chế redact',
+  },
+  {
+    title: 'Release ký số bằng cosign',
+    detail:
+      'Binary phát hành kèm chữ ký cosign keyless và checksums bất biến; bổ sung SLSA provenance và SBOM từ mốc v0.2.',
+    href: '/bao-mat#mo-hinh-an-toan',
+    linkLabel: 'Xác minh chuỗi cung ứng',
+  },
+  {
+    title: 'Mã nguồn mở Apache-2.0',
+    detail:
+      'CLI Kernel, GitHub Action, JSON Schema và các plugin chính thức dùng Apache-2.0 kèm DCO. Hub ở M9 giữ mở quyết định O2.',
+    href: '/bao-mat#gioi-thieu',
+    linkLabel: 'Giấy phép & minh bạch',
+  },
+  {
+    title: 'Tài liệu kỹ thuật EN & cộng đồng VN',
+    detail:
+      'CLI, PR comment mặc định và tài liệu rule /docs viết 100% tiếng Anh từ M1; trang giới thiệu và trao đổi cộng đồng ưu tiên tiếng Việt.',
+    href: '/lo-trinh',
+    linkLabel: 'Xem kế hoạch phát hành',
+  },
+];
+
+const logoKeyMap: Record<string, 'db' | 'web' | 'trust' | 'ops' | 'ai' | 'hub'> = {
+  db: 'db',
+  web: 'web',
+  trust: 'trust',
+  ops: 'ops',
+  ai: 'ai',
+  hub: 'hub',
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  includeSourceCode={true}
+  includeFaq={true}
+>
+  <!-- 1. HERO (Cyber Gate Command — Asymmetric Split) -->
+  <section id="hero" class="ng-hero-grid relative overflow-hidden border-b border-[var(--ng-border)]">
+    <div class="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 lg:py-20">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left copy column -->
+        <div class="min-w-0 lg:col-span-6">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-md border border-[var(--ng-border-strong)] bg-[var(--ng-surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ng-accent)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--ng-accent)]" aria-hidden="true"></span>
+            <span>M0-LEAN · SOFT-LAUNCH HẠ TẦNG</span>
+          </div>
+
+          <h1 class="font-display text-4xl font-bold leading-[1.1] tracking-tight text-[var(--ng-text)] sm:text-5xl">
+            Chặn lỗi migration <span class="text-[var(--ng-accent)]">PostgreSQL</span> trước khi chạm production.
+          </h1>
+
+          <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--ng-text-secondary)] sm:text-[17px]">
+            {siteConfig.definitionLayer1}
+          </p>
+
+          <p class="mt-4 max-w-[56ch] border-l-2 border-[var(--ng-active)] bg-[var(--ng-surface)]/80 px-3.5 py-2.5 text-sm text-[var(--ng-text-muted)]">
+            {definitionLayer2}
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={siteConfig.github.coreRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ng-btn-primary"
+            >
+              <span>Star / Watch Releases trên GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/lo-trinh" class="ng-btn-secondary">
+              Xem lộ trình M0–M9
+            </a>
+          </div>
+        </div>
+
+        <!-- Right static HTML terminal (F-02: 100% readable without JS, honestly labeled v0.1 design) -->
+        <div class="min-w-0 lg:col-span-6">
+          <div class="overflow-hidden rounded-lg border border-[var(--ng-term-border)] bg-[var(--ng-term-bg)] shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ng-term-border)] bg-[var(--ng-term-header)] px-4 py-2.5 font-mono text-xs">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#2b3f57]" aria-hidden="true"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#2b3f57]" aria-hidden="true"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#2b3f57]" aria-hidden="true"></span>
+                <span class="ml-1.5 text-[var(--ng-term-muted)]">nilgate db check</span>
+              </div>
+              <span class="rounded bg-[#38bdf8]/15 px-2 py-0.5 text-[11px] font-medium text-[#38bdf8]">
+                Thiết kế đầu ra v0.1
+              </span>
+            </div>
+
+            <div class="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-[var(--ng-term-text)] sm:text-[13px]">
+              <p class="font-medium text-white">
+                <span class="text-[#22d3ee]" aria-hidden="true">$</span> nilgate db check --base origin/main --format text
+              </p>
+              <p class="mt-1 text-xs text-[var(--ng-term-muted)]">
+                scope: PR diff (2 migration files) · policyDigest: sha256:9f4a…c18b
+              </p>
+
+              <div class="my-3.5 border-t border-dashed border-[var(--ng-term-border)]" aria-hidden="true"></div>
+
+              <div class="space-y-3">
+                <div>
+                  <p>
+                    <span class="font-semibold text-[#fb7185]">[BLOCK]</span>{' '}
+                    <span class="text-[#22d3ee]">NG-DB-001</span>{' '}
+                    <span class="text-white">drizzle/0014_idx_orders.sql:3</span>
+                  </p>
+                  <p class="mt-0.5 pl-4 text-xs text-[#cbd5e1]">
+                    CREATE INDEX CONCURRENTLY không chạy được trong transaction wrapper mặc định của Drizzle.
+                  </p>
+                </div>
+
+                <div>
+                  <p>
+                    <span class="font-semibold text-[#fbbf24]">[WARN]</span>{' '}
+                    <span class="text-[#22d3ee]">NG-DB-003</span>{' '}
+                    <span class="text-white">drizzle/0014_idx_orders.sql:9</span>
+                  </p>
+                  <p class="mt-0.5 pl-4 text-xs text-[#cbd5e1]">
+                    DROP COLUMN users.phone vẫn còn tham chiếu tại src/db/schema.ts:42 (kiểm tra rolling deploy).
+                  </p>
+                </div>
+              </div>
+
+              <div class="my-3.5 border-t border-dashed border-[var(--ng-term-border)]" aria-hidden="true"></div>
+
+              <p class="text-xs text-[var(--ng-term-muted)]">
+                <span class="text-[#34d399]">evidence:</span> .nilgate/evidence-report.json ·{' '}
+                <span class="font-semibold text-[#fb7185]">exit code: 2</span> (ưu tiên 2&gt;1&gt;3&gt;0)
+                <span class="ng-cursor ml-1" aria-hidden="true"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SHORT DEFINITION (GEO-03 Answer-First Band) -->
+  <section id="nilgate-la-gi" class="border-b border-[var(--ng-border)] bg-[var(--ng-surface)]/45">
+    <div class="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-16">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-2xl font-bold text-[var(--ng-text)] sm:text-3xl">
+            nilgate là gì?
+          </h2>
+        </div>
+        <div class="lg:col-span-8">
+          <p class="text-base leading-relaxed text-[var(--ng-text-secondary)] sm:text-[17px]">
+            <strong class="font-semibold text-[var(--ng-text)]">nilgate</strong> là bộ cổng kiểm chứng an toàn mã nguồn mở (Apache-2.0) chạy trong CI, phát hiện sớm thay đổi rủi ro trước khi lên production và để lại <strong class="font-semibold text-[var(--ng-text)]">báo cáo bằng chứng</strong> cho mỗi lần kiểm tra. {definitionLayer2}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 border-t border-[var(--ng-border)] pt-8 md:grid-cols-3 md:gap-8">
+        {siteConfig.supportingPoints.map((point) => (
+          <div>
+            <h3 class="font-display text-base font-bold text-[var(--ng-text)]">
+              {point.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+              {point.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ECOSYSTEM GRID (5 Groups + Hub, Asymmetric Cyber Gate Bento — F-03) -->
+  <section id="nhom" class="border-b border-[var(--ng-border)]">
+    <div class="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-3xl font-bold text-[var(--ng-text)] sm:text-4xl">
+          Hệ sinh thái 5 nhóm công cụ &amp; Hub
+        </h2>
+        <p class="mt-3 text-base text-[var(--ng-text-muted)]">
+          Trạng thái cấp năng lực sinh trực tiếp từ <code class="text-xs text-[var(--ng-text)]">groups.yaml</code> và <code class="text-xs text-[var(--ng-text)]">releases.json</code>. Trước M1 không có nhóm nào ghi “Dùng được”.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {groupsData.groups.map((group) => {
+          const status = getGroupStatus(group);
+          const isFeatured = group.spearhead;
+          return (
+            <article
+              class:list={[
+                'ng-group-card flex flex-col justify-between p-6',
+                isFeatured && 'md:col-span-2',
+              ]}
+              data-group={group.id}
+            >
+              <div>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--ng-border)] bg-[#060a0f] p-1.5">
+                      <BrandLogo name={logoKeyMap[group.id]} class="h-6 w-6" />
+                    </span>
+                    <div>
+                      <h3 class="font-display text-xl font-bold text-[var(--ng-text)]">
+                        {group.command}
+                      </h3>
+                      <p class="font-mono text-[11px] text-[var(--ng-text-muted)]">
+                        {group.code} · {group.milestones.join(', ')}
+                      </p>
+                    </div>
+                  </div>
+                  <StatusBadge status={status} suffix={group.milestones[0]} />
+                </div>
+
+                <p class="mt-4 text-sm font-medium text-[var(--ng-text)]">
+                  {group.tagline}
+                </p>
+
+                <ul class="mt-4 space-y-2 text-sm text-[var(--ng-text-muted)]">
+                  {group.examples.map((example) => (
+                    <li class="flex items-start gap-2">
+                      <span class="ng-group-accent-text font-mono leading-6" aria-hidden="true">›</span>
+                      <span>{example}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {isFeatured && (
+                  <div class="mt-5 rounded-md border border-[var(--ng-border)] bg-[var(--ng-bg)]/60 p-3.5">
+                    <p class="font-mono text-xs text-[var(--ng-text-muted)]">
+                      Năng lực theo mốc (capabilities):
+                    </p>
+                    <ul class="mt-2 grid grid-cols-1 gap-1.5 text-xs text-[var(--ng-text-secondary)] sm:grid-cols-2">
+                      {group.capabilities.map((cap) => (
+                        <li class="flex items-center justify-between gap-2 rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-2.5 py-1.5">
+                          <span class="truncate">{cap.id}</span>
+                          <span class="font-mono text-[11px] text-[var(--ng-text-muted)]">{cap.milestone}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <div class="mt-6 flex items-center justify-between gap-3 border-t border-[var(--ng-border)] pt-4 text-xs">
+                <span class="font-mono text-[var(--ng-text-muted)]">
+                  {isFeatured ? 'Mũi nhọn đầu tiên (M1)' : 'Bình chọn cộng đồng'}
+                </span>
+                {isFeatured ? (
+                  <a
+                    href="/lo-trinh#M1"
+                    class="ng-group-accent-text shrink-0 whitespace-nowrap font-semibold hover:underline"
+                  >
+                    Chi tiết mốc M1 →
+                  </a>
+                ) : (
+                  <a
+                    href={group.voteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ng-group-accent-text shrink-0 whitespace-nowrap font-semibold hover:underline"
+                  >
+                    Tôi cần nhóm này →
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+
+        <!-- 6th muted full-row card: nilgate hub (M9 Dự kiến — zero orphan cells in 3-col Bento) -->
+        <article
+          class="ng-group-card flex flex-col justify-between gap-6 border-dashed p-6 opacity-90 md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center"
+          data-group="hub"
+        >
+          <div class="min-w-0 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--ng-border)] bg-[#060a0f] p-1.5">
+                <BrandLogo name="hub" class="h-6 w-6" />
+              </span>
+              <div>
+                <h3 class="font-display text-xl font-bold text-[var(--ng-text)]">
+                  {groupsData.hub.command}
+                </h3>
+                <p class="font-mono text-[11px] text-[var(--ng-text-muted)]">
+                  {groupsData.hub.code} · {groupsData.hub.milestones.join(', ')}
+                </p>
+              </div>
+              <StatusBadge status={groupsData.hub.status} suffix="M9" />
+            </div>
+
+            <p class="mt-3 text-sm font-medium text-[var(--ng-text)]">
+              {groupsData.hub.tagline}
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+              {groupsData.hub.summary}
+            </p>
+          </div>
+
+          <div class="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-[var(--ng-border)] pt-4 text-xs lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
+            <span class="font-mono text-[var(--ng-text-muted)]">License O2: chưa quyết định</span>
+            <a
+              href={groupsData.hub.voteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ng-group-accent-text shrink-0 whitespace-nowrap font-semibold hover:underline"
+            >
+              Tôi cần nhóm này →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPACT ROADMAP M0 -> M9 (F-06, no calendar dates) -->
+  <section id="lo-trinh" class="border-b border-[var(--ng-border)] bg-[var(--ng-surface)]/35">
+    <div class="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:py-20">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-3xl font-bold text-[var(--ng-text)]">
+            Lộ trình theo phụ thuộc (M0 → M9)
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ng-text-muted)] sm:text-base">
+            {milestonesData.checkpointNote}
+          </p>
+        </div>
+        <a href="/lo-trinh" class="ng-btn-secondary shrink-0 self-start sm:self-auto">
+          Xem bảng lộ trình đầy đủ →
+        </a>
+      </div>
+
+      <ol class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-7">
+        {compactRoadmap.map((step) => (
+          <li
+            class:list={[
+              'rounded-md border p-3.5 transition-colors',
+              step.kind === 'active'
+                ? 'border-[var(--ng-accent)] bg-[var(--ng-accent-soft)]'
+                : step.kind === 'gate'
+                  ? 'border-[var(--ng-warn)]/60 bg-[var(--ng-warn-bg)]'
+                  : 'border-[var(--ng-border)] bg-[var(--ng-surface)]',
+            ]}
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class:list={[
+                  'font-mono text-xs font-semibold',
+                  step.kind === 'gate' ? 'text-[var(--ng-warn)]' : 'text-[var(--ng-accent)]',
+                ]}
+              >
+                {step.id}
+              </span>
+              {step.kind === 'active' && (
+                <span class="font-mono text-[10px] font-semibold uppercase text-[var(--ng-accent)]">
+                  Hiện tại
+                </span>
+              )}
+            </div>
+            <p class="mt-1.5 text-xs font-medium leading-snug text-[var(--ng-text)]">
+              {step.label}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. VALUES & TRUST PRINCIPLES -->
+  <section id="gia-tri" class="border-b border-[var(--ng-border)]">
+    <div class="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-3xl font-bold text-[var(--ng-text)]">
+          Thiết kế để đội kỹ thuật tin tưởng khi gắn vào CI
+        </h2>
+        <p class="mt-2.5 text-base text-[var(--ng-text-muted)]">
+          Mỗi cam kết đều có ranh giới kỹ thuật rõ ràng và dẫn trực tiếp tới bằng chứng công khai.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+        {trustPillars.map((item) => (
+          <div class="border-t-2 border-[var(--ng-border-strong)] pt-4 transition-colors hover:border-[var(--ng-accent)]">
+            <h3 class="font-display text-lg font-bold text-[var(--ng-text)]">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+              {item.detail}
+            </p>
+            <a
+              href={item.href}
+              class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ng-accent)] hover:underline"
+            >
+              <span>{item.linkLabel}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ (Native HTML <details> + FAQPage JSON-LD — F-07) -->
+  <section id="hoi-dap" class="border-b border-[var(--ng-border)] bg-[var(--ng-surface)]/35">
+    <div class="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:py-20">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <div class="lg:sticky lg:top-24">
+            <h2 class="font-display text-3xl font-bold text-[var(--ng-text)]">
+              Câu hỏi thường gặp
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+              Những câu hỏi cốt lõi về cách nilgate vận hành trong CI, ranh giới an toàn và trạng thái phát hành thực tế ở mốc M0-Lean.
+            </p>
+            <a
+              href="/bao-mat"
+              class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ng-accent)] hover:underline"
+            >
+              Xem chi tiết mô hình an toàn →
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3 lg:col-span-8">
+          {faqData.items.map((item, idx) => (
+            <details
+              id={item.id}
+              open={idx === 0}
+              class="ng-faq-item rounded-lg border border-[var(--ng-border)] bg-[var(--ng-surface)] transition-colors open:border-[var(--ng-border-strong)]"
+            >
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-semibold text-[var(--ng-text)]">
+                <span>{item.question}</span>
+                <svg
+                  class="ng-faq-chevron h-4 w-4 shrink-0 text-[var(--ng-text-muted)] transition-transform duration-150"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="border-t border-[var(--ng-border)] px-5 py-4 text-sm leading-relaxed text-[var(--ng-text-secondary)]">
+                {item.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. COMMUNITY BAND WITH NILO MASCOT -->
+  <section id="cong-dong">
+    <div class="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:py-20">
+      <div class="ng-surface overflow-hidden rounded-lg p-7 sm:p-10">
+        <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+          <div class="md:col-span-8">
+            <h2 class="font-display text-2xl font-bold text-[var(--ng-text)] sm:text-3xl">
+              Theo dõi quá trình xây dựng &amp; định hình rule cùng nilgate
+            </h2>
+            <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-[var(--ng-text-muted)] sm:text-base">
+              Giai đoạn M0-Lean tập trung thu thập góp ý thiết kế và bình chọn nhóm tiếp theo ngay trên GitHub. Nếu bạn gặp sự cố migration thực tế hoặc muốn báo nhầm, hãy mở issue trực tiếp.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={siteConfig.github.discussionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ng-btn-primary"
+              >
+                Tham gia GitHub Discussions ↗
+              </a>
+              <a
+                href={siteConfig.github.issues.proposeRule}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ng-btn-secondary"
+              >
+                Đề xuất rule mới
+              </a>
+              <a
+                href={siteConfig.github.issues.falsePositive}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ng-btn-secondary"
+              >
+                Báo cảnh báo nhầm
+              </a>
+            </div>
+          </div>
+
+          <div class="flex justify-center md:col-span-4 md:justify-end">
+            <div class="relative flex flex-col items-center">
+              <Image
+                src={niloMascot}
+                alt="Nilo — linh vật cú gác cổng Cyber Sentinel của nilgate"
+                width={210}
+                height={210}
+                loading="lazy"
+                class="h-[190px] w-[190px] object-contain sm:h-[210px] sm:w-[210px]"
+              />
+              <span class="mt-1 font-mono text-[11px] text-[var(--ng-text-muted)]">
+                nilo · cyber sentinel owl
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

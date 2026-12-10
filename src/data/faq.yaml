@@ -1,0 +1,64 @@
+# 8 câu hỏi FAQ trang chủ M0-Lean (01-main-site-spec §3 & 02-seo-geo GEO-12)
+# Dùng chung cho HTML <details> và JSON-LD FAQPage.
+
+items:
+  - id: nilgate-la-gi
+    question: nilgate là gì?
+    answer: >-
+      nilgate là bộ cổng kiểm chứng an toàn mã nguồn mở (Apache-2.0) chạy trong CI, phát hiện
+      sớm thay đổi rủi ro trước khi lên production và để lại báo cáo bằng chứng (EvidenceReport)
+      cho mỗi lần kiểm tra. Mũi nhọn đầu tiên đang xây dựng ở M1 là nilgate db cho migration
+      PostgreSQL và Drizzle.
+
+  - id: nilgate-co-mien-phi-khong
+    question: nilgate có miễn phí không?
+    answer: >-
+      Có. Toàn bộ CLI Kernel, GitHub Action, JSON Schema và các plugin chính thức của nilgate
+      đều phát hành theo giấy phép mã nguồn mở Apache-2.0 (kèm DCO). Riêng Hub quản lý lịch sử
+      và đa repo ở mốc M9 hiện vẫn ở trạng thái Dự kiến và giấy phép (O2) chưa được quyết định.
+
+  - id: nilgate-khac-squawk-eugene-trivy-the-nao
+    question: nilgate khác Squawk, Eugene hay Trivy thế nào?
+    answer: >-
+      nilgate theo nguyên tắc khác biệt hoặc tích hợp (D19), không viết lại phần công cụ sẵn có
+      đã làm tốt. Với migration PostgreSQL ở M1, nilgate bọc Squawk qua adapter đã khóa phiên bản
+      và bổ sung 3 năng lực riêng cho Drizzle/PR: bắt CREATE INDEX CONCURRENTLY trong transaction
+      wrapper, kiểm toàn vẹn DAG drizzle/meta/_journal.json và cảnh báo DROP/RENAME cột còn tham
+      chiếu, mặc định chạy theo PR diff.
+
+  - id: nilgate-co-can-ket-noi-db-prod-khong
+    question: nilgate có cần kết nối database production không?
+    answer: >-
+      Không. Chế độ Static ở M1 chỉ phân tích file migration và metadata trong repo mà không cần
+      database. Từ M2, chế độ Static + Snapshot dùng tệp CatalogSnapshot đã ký số để cảnh báo theo
+      kích thước bảng thật mà CI vẫn không cần giữ credential production.
+
+  - id: nilgate-co-gui-du-lieu-ra-ngoai-khong
+    question: nilgate có gửi mã nguồn hay dữ liệu của tôi ra ngoài không?
+    answer: >-
+      Không. nilgate chạy cục bộ ngay trong runner CI của bạn, không gửi mã nguồn, dữ liệu bảng
+      hay gọi API LLM bên ngoài khi chưa có tùy chọn opt-in rõ ràng. Thành phần redact được thiết
+      kế cấm in lại SQL literal hoặc bí mật vào log và báo cáo.
+
+  - id: chay-duoc-tren-gitlab-bitbucket-khong
+    question: nilgate có chạy được trên GitLab CI hay Bitbucket Pipelines không?
+    answer: >-
+      Kiến trúc Kernel của nilgate là tệp nhị phân CLI độc lập (Go), nên lệnh CLI và định dạng
+      báo cáo chuẩn có thể chạy ở bất kỳ runner CI nào hỗ trợ shell. Tuy nhiên ở mốc M1 đầu tiên,
+      tích hợp chính thức được kiểm thử đầy đủ ưu tiên GitHub Actions và chạy cục bộ trước khi mở
+      rộng sang các nền tảng CI khác.
+
+  - id: de-xuat-rule-va-bao-nham
+    question: Làm sao đề xuất rule mới hoặc báo một cảnh báo nhầm?
+    answer: >-
+      Bạn có thể mở issue theo mẫu "Đề xuất rule" hoặc "Báo nhầm" trực tiếp trên GitHub của dự án.
+      nilgate coi báo nhầm là lỗi nghiêm trọng: bất kỳ rule nào báo nhầm lặp lại trên repo dogfood
+      hoặc bộ benchmark mã nguồn mở sẽ bị hạ về advisory hoặc gỡ trước khi phát hành.
+
+  - id: nhom-nao-dung-duoc-hom-nay
+    question: Nhóm công cụ nào dùng được ngay hôm nay?
+    answer: >-
+      Hiện dự án đang ở giai đoạn M0-Lean (soft-launch hạ tầng) và chưa có bản phát hành chính
+      thức nào. Mũi nhọn nilgate db (M1, v0.1.0) đang được xây dựng đầu tiên; các nhóm web, trust,
+      ops, ai và hub đang ở trạng thái Dự kiến. Bạn có thể Star hoặc Watch Releases trên GitHub để
+      nhận thông báo khi v0.1.0 ra mắt.

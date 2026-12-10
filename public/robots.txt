@@ -1,0 +1,7 @@
+# nilgate.ap.vn — mã nguồn mở, cho phép công cụ tìm kiếm và trợ lý AI đọc toàn bộ nội dung công khai
+# Lưu ý: bản preview Cloudflare Pages chạy trên subdomain riêng (tự có X-Robots-Tag: noindex);
+# tên miền production nilgate.pages.dev chặn lập chỉ mục qua _headers (SEO-19).
+User-agent: *
+Allow: /
+
+Sitemap: https://nilgate.ap.vn/sitemap-index.xml

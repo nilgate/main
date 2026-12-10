@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" fill="none">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>
+  <!-- Stylized Folded Ribbon A -->
+        <path d="M9 53 L23 19 L30 27 L20 53 Z" fill="#EEF6FC"/>
+        <path d="M24 41 L35 36 L38 44 L22 48 Z" fill="#EEF6FC"/>
+        <path d="M25 10 H37 L55 53 H43 L31 23 L25 10 Z" fill="url(#g)"/>
+        <path d="M25 10 H37 L39 16 H28 Z" fill="#ddd6fe" opacity="0.6"/>
+</svg>

@@ -1,0 +1,17 @@
+---
+import type { CapabilityStatus } from '../lib/data';
+import { STATUS_LABELS } from '../lib/data';
+
+interface Props {
+  status: CapabilityStatus;
+  suffix?: string;
+}
+
+const { status, suffix } = Astro.props;
+const label = STATUS_LABELS[status];
+---
+
+<span class="ng-badge" data-status={status}>
+  <span class="ng-badge-dot" aria-hidden="true"></span>
+  <span>{suffix ? `${label} · ${suffix}` : label}</span>
+</span>

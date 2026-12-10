@@ -1,0 +1,60 @@
+name: nilgate
+domain: nilgate.ap.vn
+url: https://nilgate.ap.vn
+pagesDevHost: nilgate.pages.dev
+locale: vi
+ogLocale: vi_VN
+license: Apache-2.0
+licenseUrl: https://www.apache.org/licenses/LICENSE-2.0
+lastUpdated: "2026-12-09"
+stage: M0-Lean
+
+# Câu định danh Lớp 1 — bất biến, đúng advisory-first (01-main-site-spec §1.4)
+definitionLayer1: >-
+  nilgate là bộ cổng kiểm chứng an toàn mã nguồn mở (Apache-2.0) chạy trong CI,
+  phát hiện sớm thay đổi rủi ro trước khi lên production và để lại báo cáo bằng chứng
+  cho mỗi lần kiểm tra.
+
+# Ba ý hỗ trợ (01-main-site-spec §1.4)
+supportingPoints:
+  - title: Phát hiện sớm, chặn có kiểm soát
+    detail: >-
+      Mặc định chạy ở chế độ advisory để đội ngũ đánh giá trước; chỉ bật chặn PR
+      theo từng rule khi đã ổn định trên repo thật.
+  - title: Kiểm soát báo nhầm nghiêm ngặt
+    detail: >-
+      Rule báo nhầm lặp lại trên repo dogfood hoặc bộ benchmark OSS thật sẽ bị hạ
+      về advisory hoặc gỡ trước khi phát hành.
+  - title: An toàn để chạy trong CI
+    detail: >-
+      Không cần credential production, không gửi dữ liệu ra ngoài khi chưa opt-in,
+      release ký số bằng cosign (bổ sung SBOM và SLSA từ v0.2).
+
+github:
+  orgUrl: https://github.com/nilgate
+  coreRepoUrl: https://github.com/nilgate/nilgate
+  siteRepoUrl: https://github.com/nilgate/main
+  discussionsUrl: https://github.com/nilgate/nilgate/discussions
+  releasesUrl: https://github.com/nilgate/nilgate/releases
+  securityPolicyUrl: https://github.com/nilgate/nilgate/blob/main/SECURITY.md
+  codeOfConductUrl: https://github.com/nilgate/nilgate/blob/main/CODE_OF_CONDUCT.md
+  contributingUrl: https://github.com/nilgate/nilgate/blob/main/CONTRIBUTING.md
+  issues:
+    proposeRule: https://github.com/nilgate/nilgate/issues/new?template=propose-rule.yml
+    falsePositive: https://github.com/nilgate/nilgate/issues/new?template=false-positive.yml
+    bugReport: https://github.com/nilgate/nilgate/issues/new?template=bug-report.yml
+
+maintainer:
+  name: koolmaster
+  profileAnchor: /bao-mat#gioi-thieu
+  # Chỉ điền link hồ sơ thật; mảng rỗng sẽ tự bỏ qua trong JSON-LD (không tạo placeholder)
+  sameAs: []
+
+# Chỉ điền các link công khai thật đã hoạt động (không placeholder)
+organizationSameAs:
+  - https://github.com/nilgate
+
+# Cloudflare Web Analytics (cookieless, 0-server) — cấu hình qua env PUBLIC_CF_ANALYTICS_TOKEN khi deploy
+analytics:
+  provider: Cloudflare Web Analytics
+  cookieFree: true

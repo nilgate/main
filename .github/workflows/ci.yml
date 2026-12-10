@@ -1,0 +1,44 @@
+name: CI — nilgate.ap.vn (M0-Lean)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check Astro
+        run: pnpm run check
+
+      - name: Build static site
+        run: pnpm run build
+
+      - name: Verify M0-Lean SEO, JSON-LD, CSP & budgets
+        run: pnpm run verify
+
+      - name: Check internal & external links (lychee — F-54)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --root-dir dist
+            --exclude 'https://github.com/nilgate'
+            dist/index.html dist/lo-trinh.html dist/bao-mat.html dist/404.html dist/llms.txt
+          fail: true

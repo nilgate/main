@@ -1,0 +1,134 @@
+---
+// Self-hosted fonts (latin + vietnamese subsets only — minimizes bundle & prevents font-swap CLS)
+import '@fontsource/chakra-petch/latin-600.css';
+import '@fontsource/chakra-petch/vietnamese-600.css';
+import '@fontsource/chakra-petch/latin-700.css';
+import '@fontsource/chakra-petch/vietnamese-700.css';
+import '@fontsource/be-vietnam-pro/latin-400.css';
+import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+import '@fontsource/be-vietnam-pro/latin-500.css';
+import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+import '@fontsource/be-vietnam-pro/latin-600.css';
+import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/vietnamese-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/vietnamese-500.css';
+
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../lib/data';
+import { buildJsonLdGraph, type BreadcrumbItem } from '../lib/jsonld';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  includeSourceCode?: boolean;
+  includeFaq?: boolean;
+  includeMaintainer?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  title,
+  description,
+  path,
+  noindex = false,
+  includeSourceCode = false,
+  includeFaq = false,
+  includeMaintainer = false,
+  breadcrumbs,
+} = Astro.props;
+
+const canonicalUrl = path === '/' ? siteConfig.url : `${siteConfig.url}${path}`;
+const ogImageUrl = `${siteConfig.url}/og-default.png`;
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+
+const jsonLd = !noindex
+  ? buildJsonLdGraph({
+      pagePath: path,
+      pageTitle: title,
+      pageDescription: description,
+      includeSourceCode,
+      includeFaq,
+      includeMaintainer,
+      breadcrumbs,
+    })
+  : null;
+---
+
+<!doctype html>
+<html lang="vi" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#060a0f" />
+
+    <!-- Open Graph & X Card (SEO-10) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content={siteConfig.ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="nilgate — Cổng kiểm chứng an toàn mã nguồn mở chạy trong CI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- F-21: Prevent theme flash on load; defaults to Dark (Cyber Gate), honors saved choice or light OS preference -->
+    <script>
+      (() => {
+        let saved: string | null = null;
+        try {
+          saved = localStorage.getItem('nilgate-theme');
+        } catch {
+          saved = null;
+        }
+        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        const shouldBeDark = saved ? saved === 'dark' : !prefersLight;
+        document.documentElement.classList.toggle('dark', shouldBeDark);
+      })();
+    </script>
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      />
+    )}
+  </head>
+  <body class="flex min-h-[100dvh] flex-col">
+    <a
+      href="#noi-dung"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--ng-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--ng-accent-contrast)]"
+    >
+      Bỏ qua tới nội dung chính
+    </a>
+
+    <Header currentPath={path} />
+
+    <main id="noi-dung" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,5 @@
+Contact: https://github.com/nilgate/nilgate/security/advisories/new
+Policy: https://github.com/nilgate/nilgate/blob/main/SECURITY.md
+Canonical: https://nilgate.ap.vn/.well-known/security.txt
+Preferred-Languages: vi, en
+Expires: 2027-12-09T00:00:00.000Z

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import niloMascot from '../assets/brand/mascot/nilo-mascot.png';
+
+const title = '404 — Không tìm thấy trang — nilgate';
+const description =
+  'Trang bạn tìm kiếm không tồn tại trên nilgate.ap.vn. Quay về trang chủ, lộ trình M0–M9 hoặc mô hình an toàn của dự án mã nguồn mở nilgate.';
+---
+
+<BaseLayout title={title} description={description} path="/404" noindex={true}>
+  <section class="mx-auto flex max-w-[960px] flex-col items-center px-5 py-20 text-center sm:px-8 lg:py-24">
+    <Image
+      src={niloMascot}
+      alt="Nilo — linh vật cú gác cổng nilgate"
+      width={180}
+      height={180}
+      class="h-[170px] w-[170px] object-contain"
+    />
+
+    <p class="mt-4 font-mono text-sm font-semibold text-[var(--ng-accent)]">
+      EXIT 404 · NOT FOUND
+    </p>
+
+    <h1 class="mt-2 font-display text-4xl font-bold text-[var(--ng-text)] sm:text-5xl">
+      Không tìm thấy trang này
+    </h1>
+
+    <p class="mt-4 max-w-[52ch] text-base text-[var(--ng-text-muted)]">
+      Đường dẫn có thể đã thay đổi hoặc thuộc nhóm trang sẽ mở ở mốc M1+ (như <code class="text-xs text-[var(--ng-text)]">/docs</code>, <code class="text-xs text-[var(--ng-text)]">/cai-dat</code>). Bạn có thể quay về các trang hiện có bên dưới.
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="ng-btn-primary">Về trang chủ</a>
+      <a href="/lo-trinh" class="ng-btn-secondary">Xem lộ trình M0–M9</a>
+      <a href="/bao-mat" class="ng-btn-secondary">Mô hình an toàn</a>
+      <a href="/#nhom" class="ng-btn-secondary">5 nhóm công cụ</a>
+    </div>
+  </section>
+</BaseLayout>

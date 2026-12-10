@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" fill="none">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>
+  <!-- Stylized Folded Origami Ribbon O -->
+        <path d="M53 24 V44 L43 54 H21 L14 47 L25 41 L26 44 H39 L43 40 V30 L53 24 Z" fill="#EEF6FC"/>
+        <path d="M11 40 V20 L21 10 H43 L50 17 L39 23 L38 20 H25 L21 24 V34 L11 40 Z" fill="url(#g)"/>
+        <path d="M11 20 L21 10 H31 L21 20 Z" fill="#fef08a" opacity="0.6"/>
+</svg>

@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDateVi, siteConfig } from '../lib/data';
+
+const title = 'Mô hình an toàn, quyền riêng tư & về dự án — nilgate';
+const description =
+  'Mô hình an toàn CI của nilgate: không cần credential prod, không gửi dữ liệu ra ngoài, release ký cosign, quyền riêng tư không cookie và thông tin dự án.';
+
+const breadcrumbs = [
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Bảo mật & Về dự án', path: '/bao-mat' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/bao-mat"
+  includeMaintainer={true}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[var(--ng-border)]">
+    <div class="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-[var(--ng-text-muted)]">
+        <a href="/" class="hover:text-[var(--ng-accent)]">Trang chủ</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-[var(--ng-text)]">Bảo mật, Quyền riêng tư &amp; Về dự án</span>
+      </nav>
+
+      <h1 class="font-display text-3xl font-bold leading-tight text-[var(--ng-text)] sm:text-5xl">
+        Mô hình an toàn, quyền riêng tư &amp; về nilgate
+      </h1>
+
+      <!-- GEO-03 Answer-First paragraph -->
+      <p class="mt-4 max-w-[68ch] text-base leading-relaxed text-[var(--ng-text-secondary)]">
+        <strong class="text-[var(--ng-text)]">nilgate</strong> được thiết kế để chạy an toàn ngay trong CI mà không cần credential production và không gửi mã nguồn hay dữ liệu ra ngoài khi chưa opt-in. Mọi bản phát hành đều ký số bằng cosign, website dùng phân tích không cookie và được duy trì công khai bởi <code class="text-sm text-[var(--ng-accent)]">{siteConfig.maintainer.name}</code>.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3 text-xs font-mono">
+        <a href="#mo-hinh-an-toan" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
+          #mo-hinh-an-toan
+        </a>
+        <a href="#quyen-rieng-tu" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
+          #quyen-rieng-tu
+        </a>
+        <a href="#gioi-thieu" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
+          #gioi-thieu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Security Model -->
+  <section id="mo-hinh-an-toan" class="border-b border-[var(--ng-border)]">
+    <div class="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-16">
+      <h2 class="font-display text-2xl font-bold text-[var(--ng-text)] sm:text-3xl">
+        1. Mô hình an toàn khi chạy trong CI
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article class="ng-surface-flat rounded-lg p-6">
+          <h3 class="font-display text-lg font-bold text-[var(--ng-text)]">
+            Ký số release &amp; chuỗi cung ứng
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+            Mọi bản phát hành nhị phân được dựng tự động qua GoReleaser, ký số bằng <strong class="text-[var(--ng-text)]">cosign keyless</strong>, kèm tệp checksums SHA-256 và tag bất biến (Tag Protection). Từ mốc v0.2 (M2), release bổ sung <strong class="text-[var(--ng-text)]">SLSA provenance</strong> và <strong class="text-[var(--ng-text)]">SBOM</strong> qua GitHub Attestations.
+          </p>
+        </article>
+
+        <article class="ng-surface-flat rounded-lg p-6">
+          <h3 class="font-display text-lg font-bold text-[var(--ng-text)]">
+            Dữ liệu nilgate đọc và không đọc
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+            Ở chế độ Static (M1), <code class="text-xs text-[var(--ng-text)]">nilgate db</code> chỉ đọc file migration SQL và metadata Drizzle trong diff của Pull Request — tuyệt đối không import hay thực thi mã PR và không cần kết nối database production. Từ M2, chế độ Snapshot đọc tệp <code class="text-xs text-[var(--ng-text)]">CatalogSnapshot</code> đã ký bằng khóa riêng (không đẩy lên Rekor public log).
+          </p>
+        </article>
+
+        <article class="ng-surface-flat rounded-lg p-6">
+          <h3 class="font-display text-lg font-bold text-[var(--ng-text)]">
+            Thành phần redact &amp; chống rò dữ liệu
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+            Kernel áp dụng sink allowlist cấm in lại SQL literal hoặc bí mật ra <code class="text-xs text-[var(--ng-text)]">stdout</code>/<code class="text-xs text-[var(--ng-text)]">stderr</code> và parser diagnostic. Output Encoder thoát toàn bộ ký tự Markdown/HTML/ANSI từ identifier SQL và ghi chú suppression để chống injection trong PR comment.
+          </p>
+        </article>
+
+        <article class="ng-surface-flat rounded-lg p-6">
+          <h3 class="font-display text-lg font-bold text-[var(--ng-text)]">
+            Cô lập plugin, Docker proxy &amp; offline AI
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+            Với các mốc mở rộng: <code class="text-xs text-[var(--ng-text)]">nilgate ops</code> (M5) chỉ đi qua Sanitizing Docker Proxy chặn <code class="text-xs text-[var(--ng-text)]">exec/logs/attach/archive</code> và che <code class="text-xs text-[var(--ng-text)]">Env/Cmd/Args/Labels</code>; <code class="text-xs text-[var(--ng-text)]">nilgate ai</code> (M7) chạy offline trên fixture đã pre-redact và tuyệt đối không gọi LLM ngoài khi chưa opt-in.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-8 rounded-lg border border-[var(--ng-border-strong)] bg-[var(--ng-surface)] p-6">
+        <h3 class="font-display text-lg font-bold text-[var(--ng-text)]">
+          Kênh báo lỗ hổng bảo mật
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+          Nếu bạn phát hiện lỗ hổng bảo mật trong công cụ hoặc hạ tầng <code class="text-xs text-[var(--ng-text)]">nilgate.ap.vn</code>, vui lòng báo theo quy trình công bố có trách nhiệm tại{' '}
+          <a href={siteConfig.github.securityPolicyUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--ng-accent)] underline">
+            SECURITY.md ↗
+          </a>{' '}
+          hoặc xem tệp chuẩn RFC 9116 tại{' '}
+          <a href="/.well-known/security.txt" class="font-mono text-xs text-[var(--ng-accent)] underline">
+            /.well-known/security.txt
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Privacy (Luật 91/2025/QH15 & Cloudflare Web Analytics) -->
+  <section id="quyen-rieng-tu" class="border-b border-[var(--ng-border)] bg-[var(--ng-surface)]/40">
+    <div class="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-16">
+      <h2 class="font-display text-2xl font-bold text-[var(--ng-text)] sm:text-3xl">
+        2. Quyền riêng tư trên nilgate.ap.vn
+      </h2>
+
+      <div class="mt-6 max-w-[74ch] space-y-4 text-sm leading-relaxed text-[var(--ng-text-secondary)] sm:text-base">
+        <p>
+          Website <strong class="text-[var(--ng-text)]">nilgate.ap.vn</strong> là trang HTML tĩnh lưu trữ trên Cloudflare Pages, không sử dụng cookie theo dõi, không nhúng tập lệnh quảng cáo hay mạng xã hội của bên thứ ba và không thu thập dữ liệu cá nhân định danh người truy cập.
+        </p>
+        <p>
+          Để đo lường lưu lượng cơ bản và hiệu năng Core Web Vitals, trang sử dụng <strong class="text-[var(--ng-text)]">{siteConfig.analytics.provider}</strong> (không cookie, không lưu địa chỉ IP cá nhân, không đẩy traffic về máy chủ tự host). Cách tiếp cận tối thiểu dữ liệu này phù hợp với tinh thần bảo vệ dữ liệu cá nhân theo <strong class="text-[var(--ng-text)]">Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15</strong>.
+        </p>
+        <p class="text-sm text-[var(--ng-text-muted)]">
+          Lưu trữ trình duyệt cục bộ (<code class="text-xs text-[var(--ng-text)]">localStorage</code>) chỉ dùng để ghi nhớ lựa chọn chế độ sáng/tối (<code class="text-xs text-[var(--ng-text)]">nilgate-theme</code>) ngay trên thiết bị của bạn và không bao giờ gửi về máy chủ.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. About Project & Maintainer koolmaster -->
+  <section id="gioi-thieu">
+    <div class="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-16">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-2xl font-bold text-[var(--ng-text)] sm:text-3xl">
+            3. Về dự án nilgate &amp; người duy trì
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-[var(--ng-text-secondary)] sm:text-base">
+            <strong class="text-[var(--ng-text)]">nilgate</strong> khởi nguồn từ nhu cầu thực tế khi vận hành sản phẩm web, database PostgreSQL/Drizzle và hạ tầng tự host: phát hiện sớm những thay đổi rủi ro trong Pull Request trước khi lên production thay vì xử lý sự cố lúc nửa đêm.
+          </p>
+
+          <ul class="mt-5 space-y-2.5 text-sm text-[var(--ng-text-muted)]">
+            <li>• <strong class="text-[var(--ng-text)]">Build in public đúng thời điểm:</strong> M0-Lean soft-launch hạ tầng, công bố cộng đồng khi v0.1.0 cài chạy được thật.</li>
+            <li>• <strong class="text-[var(--ng-text)]">Khác biệt hoặc tích hợp (D19):</strong> bọc công cụ tốt đã có (Squawk, promptfoo, Syft…) qua adapter và tập trung vào phần còn thiếu.</li>
+            <li>• <strong class="text-[var(--ng-text)]">Dogfood trước + benchmark thật:</strong> kiểm chứng rule trên dự án thật và 20–50 repo OSS trước mỗi bản phát hành.</li>
+            <li>• <strong class="text-[var(--ng-text)]">Giấy phép minh bạch:</strong> Apache-2.0 kèm DCO cho toàn bộ CLI, Action và plugin chính thức; giấy phép Hub (M9) chưa quyết định (O2).</li>
+          </ul>
+        </div>
+
+        <aside class="lg:col-span-5">
+          <div class="ng-surface rounded-lg p-6">
+            <p class="font-mono text-xs text-[var(--ng-accent)]">NGƯỜI DUY TRÌ CÔNG KHAI</p>
+            <h3 class="mt-2 font-display text-2xl font-bold text-[var(--ng-text)]">
+              {siteConfig.maintainer.name}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--ng-text-muted)]">
+              Khởi xướng và duy trì hệ sinh thái mã nguồn mở nilgate. Mọi thảo luận thiết kế rule, báo nhầm và lộ trình đều công khai trên GitHub.
+            </p>
+            <dl class="mt-5 space-y-2.5 border-t border-[var(--ng-border)] pt-4 text-xs">
+              <div class="flex justify-between gap-4">
+                <dt class="text-[var(--ng-text-muted)]">Giấy phép mã nguồn</dt>
+                <dd class="font-mono text-[var(--ng-text)]">{siteConfig.license}</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-[var(--ng-text-muted)]">Giai đoạn hiện tại</dt>
+                <dd class="font-mono text-[var(--ng-text)]">{siteConfig.stage}</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-[var(--ng-text-muted)]">Cập nhật trang</dt>
+                <dd class="font-mono text-[var(--ng-text)]">{formatDateVi(siteConfig.lastUpdated)}</dd>
+              </div>
+            </dl>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <a
+                href={siteConfig.github.coreRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ng-btn-primary text-xs"
+              >
+                GitHub nilgate ↗
+              </a>
+              <a
+                href={siteConfig.github.contributingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ng-btn-secondary text-xs"
+              >
+                Hướng dẫn đóng góp
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

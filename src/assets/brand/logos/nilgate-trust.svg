@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" fill="none">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+  <!-- Stylized Folded Ribbon T (cantilever wing + shield bevel base) -->
+        <path d="M41 10 H55 L49 21 H41 Z" fill="#EEF6FC"/>
+        <path d="M26 33 L38 40 V50 L32 56 L26 50 Z" fill="#EEF6FC"/>
+        <path d="M9 16 L15 10 H38 V36 L26 29 V21 H9 Z" fill="url(#g)"/>
+        <path d="M9 16 L15 10 H24 L18 16 Z" fill="#a7f3d0" opacity="0.6"/>
+</svg>

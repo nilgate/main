@@ -1,0 +1,138 @@
+# Lộ trình M0–M9 không gắn ngày dương lịch — chạy theo thứ tự phụ thuộc & Checkpoint C1
+# Nguồn: 01-plan-v0.1.md (v0.3.1)
+
+checkpointNote: >-
+  Kế hoạch không gắn thời hạn cố định. M0 → M2 chạy tuần tự theo phụ thuộc; sau M2,
+  dự án đi qua Checkpoint C1 Hai Trục (Sức tải bảo trì & Tín hiệu nhu cầu) để chọn
+  nhóm tiếp theo thay vì đóng cứng thứ tự M3 → M8.
+
+milestones:
+  - id: M0
+    name: Nền móng & Soft-Launch hạ tầng (M0-Lean)
+    release: v0.0.1-alpha.0
+    status: in_progress
+    groups: ["website", "repo", "release-pipeline"]
+    ideaIds: []
+    dependsOn: []
+    contractGate: "Chốt O1 (Go + PoC 1 ngày), khóa 2FA npm nilgate/@nilgate, Tag Protection"
+    summary: >-
+      Khởi chạy bản gọn nilgate.ap.vn (4 route tĩnh), công khai repo và mẫu issue,
+      hoàn thiện pipeline ký số cosign keyless trước khi ra mắt cộng đồng.
+    launchChannel: Soft-launch mạng lưới quen
+
+  - id: M1
+    name: Kernel + nilgate db static
+    release: v0.1.0
+    status: planned
+    groups: ["core", "db"]
+    ideaIds: ["#89", "#142"]
+    dependsOn: ["M0"]
+    contractGate: "Gate M1: Config/Report v0, exit 2>1>3>0, policyDigest base rev, PR diff-scoped, Fork PR fallback, Output Encoder"
+    summary: >-
+      Phát hành CLI Kernel (Go), GitHub Action, adapter Squawk và 3 khác biệt độc quyền
+      cho Drizzle/PR cùng tài liệu /docs (100% EN) và bộ benchmark 20–50 repo OSS.
+    launchChannel: Ra mắt cộng đồng VN (Viblo + GitHub Discussions)
+
+  - id: M2
+    name: nilgate db + CatalogSnapshot & Checkpoint C1
+    release: v0.2.0
+    status: planned
+    groups: ["db"]
+    ideaIds: ["#142"]
+    dependsOn: ["M1"]
+    contractGate: "Gate M2: CatalogSnapshot có TTL/env/dbHash, ký khóa riêng (--no-tlog-upload), lọc role theo DB"
+    summary: >-
+      Cảnh báo migration theo kích thước bảng thật không cần credential production trong CI;
+      bổ sung SLSA provenance + SBOM, mở trang /en và chạy Checkpoint C1.
+    launchChannel: Ra mắt quốc tế EN (Reddit / Hacker News)
+
+  - id: M3
+    name: nilgate web & PluginProtocol
+    release: v0.3.0
+    status: planned
+    groups: ["core", "web"]
+    ideaIds: ["#79", "#89"]
+    dependsOn: ["M2", "C1"]
+    contractGate: "Gate M3: PluginProtocol v0, sandbox tính từ policy Kernel, DOM PII mask trước PNG, CDP SSRF guard"
+    summary: >-
+      Worker Playwright (chromium-headless-shell) quét 3 viewport, sticky trap, phần tử
+      che nút, font-swap CLS; đánh giá đóng băng chuẩn EvidenceReport v1.
+    launchChannel: Release + bài minh họa ảnh bằng chứng
+
+  - id: M4
+    name: nilgate trust
+    release: v0.4.0
+    status: planned
+    groups: ["trust"]
+    ideaIds: ["#151", "#152"]
+    dependsOn: ["M2", "C1"]
+    contractGate: "Gate M4: Đối chiếu nguồn license font/icon/WASM và policy gắn cờ GPL/AGPL"
+    summary: >-
+      Kiểm tra giấy phép thực tế bên trong gói phụ thuộc và layer Docker image; tự động
+      sinh THIRD_PARTY_NOTICES.md và so sánh rõ ranh giới với Trivy.
+    launchChannel: Release + bài phân tích giấy phép gói npm
+
+  - id: M5
+    name: nilgate ops
+    release: v0.5.0
+    status: planned
+    groups: ["ops"]
+    ideaIds: ["#85", "#88"]
+    dependsOn: ["M3", "C1"]
+    contractGate: "Gate M5: Sanitizing Docker Proxy riêng lọc Env/Cmd/Args/Labels + timeout /events"
+    summary: >-
+      Kiểm tra Docker Compose (healthcheck, OOM 137, port, UID/GID), phát hiện privileged
+      và mount docker.sock rủi ro qua proxy lọc an toàn.
+    launchChannel: Release + bài hướng dẫn tự host an toàn
+
+  - id: M6
+    name: nilgate db mở rộng (Subset, EXPLAIN & Restore Drill)
+    release: v0.6.0
+    status: planned
+    groups: ["db"]
+    ideaIds: ["#143", "#144", "#86"]
+    dependsOn: ["M2", "M5", "C1"]
+    contractGate: "Gate M6: #143 fail-closed text/JSONB; #144 read_only chặn writable CTE; #86 rào chắn D9"
+    summary: >-
+      Phát hiện drift schema SIT/Prod, tạo tập dữ liệu con pseudonymize (Luật 91/2025),
+      EXPLAIN advisory trên Postgres tạm và kiểm chứng backup bằng restore drill.
+    launchChannel: Release + bài về restore drill & Luật 91/2025
+
+  - id: M7
+    name: nilgate ai
+    release: v0.7.0
+    status: planned
+    groups: ["ai"]
+    ideaIds: ["#136", "#137", "#138", "#139", "#140", "#141"]
+    dependsOn: ["M3", "C1"]
+    contractGate: "Gate M7: Kernel pre-redact toàn bộ trace/fixture trước khi mount :ro vào container Python"
+    summary: >-
+      Adapter promptfoo kèm bộ kiểm thử tiếng Việt, replay hội thoại synthetic đã che dữ
+      liệu và kiểm thử xử lý PDF hoàn toàn offline khi chưa opt-in.
+    launchChannel: Release + bài kiểm thử prompt tiếng Việt offline
+
+  - id: M8
+    name: Vệ tinh còn lại
+    release: v0.8.0
+    status: planned
+    groups: ["web", "ops", "trust"]
+    ideaIds: ["#80", "#145", "#146", "#153"]
+    dependsOn: ["C1"]
+    contractGate: "Gate M8: Tách 2 egress profile (#145 localhost/staging vs #146 public-only deny-by-default)"
+    summary: >-
+      Bổ sung kiểm tra hydration & IME tiếng Việt (#80), CLI test webhook VietQR/SePay/Stripe
+      (#145), phát hiện drift API/DOM (#146) và adapter Socket/Syft (#153).
+    launchChannel: Release tổng hợp vệ tinh
+
+  - id: M9
+    name: Hub & Runner Agent
+    release: v1.0.0-hub
+    status: planned
+    groups: ["hub"]
+    ideaIds: []
+    dependsOn: ["C1"]
+    contractGate: "Gate M9: RunnerControlProtocol, Local Policy Envelope chỉ-đọc trên host, HubIngest XSS/secret guard, chốt O2"
+    summary: >-
+      Control plane lưu lịch sử báo cáo, quản lý đa repo và policy tổ chức. Chỉ mở khi có
+      nhu cầu thực tế từ cộng đồng; mô hình giấy phép Hub (O2) sẽ chốt ở mốc này.
+    launchChannel: Release Hub + bài kiến trúc Control Plane không thực thi

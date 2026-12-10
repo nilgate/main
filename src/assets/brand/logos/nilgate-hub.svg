@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" fill="none">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a5f3fc"/><stop offset="50%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+  <!-- Stylized Folded Ribbon H (twin pillars of L6 N + folded energy bridge) -->
+        <path d="M11 32 V16 L22 10 V24 Z" fill="#EEF6FC"/>
+        <path d="M11 54 V39 H22 V48 L11 54 Z" fill="#EEF6FC"/>
+        <path d="M42 24 V16 L53 10 V24 Z" fill="#EEF6FC"/>
+        <path d="M42 54 V39 L53 31 V48 L42 54 Z" fill="#EEF6FC"/>
+        <path d="M11 36 L22 27 H53 L42 36 Z" fill="url(#g)"/>
+        <path d="M11 36 L22 27 H30 L19 36 Z" fill="#cffafe" opacity="0.6"/>
+</svg>

@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* Font fallback metrics to prevent font-swap CLS (nilgate Brand Guidelines v1.0 & spec §7.1) */
+@font-face {
+  font-family: "Chakra Petch Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("sans-serif");
+  size-adjust: 103%;
+  ascent-override: 94%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("sans-serif");
+  size-adjust: 102%;
+  ascent-override: 96%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Menlo"), local("Consolas"), local("monospace");
+  size-adjust: 99%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+/* Brand Identity Tokens — Signal Cyan (Arctic Gate) */
+:root {
+  color-scheme: light;
+  --ng-bg: #f6fafc;
+  --ng-surface: #ffffff;
+  --ng-surface-elevated: #eef5f9;
+  --ng-border: #d5e3ec;
+  --ng-border-strong: #b6cbd9;
+  --ng-text: #0b1320;
+  --ng-text-secondary: #334155;
+  --ng-text-muted: #475569;
+  --ng-accent: #0e7490;
+  --ng-accent-hover: #155e75;
+  --ng-accent-soft: rgba(14, 116, 144, 0.1);
+  --ng-accent-contrast: #ffffff;
+  --ng-grid-line: rgba(14, 116, 144, 0.08);
+  --ng-shadow: 0 1px 2px rgba(11, 19, 32, 0.05), 0 8px 24px -12px rgba(14, 116, 144, 0.14);
+
+  /* CI Status Tokens — Light Mode (WCAG 2.2 AA >= 4.5:1) */
+  --ng-pass: #047857;
+  --ng-pass-bg: rgba(4, 120, 87, 0.1);
+  --ng-warn: #b45309;
+  --ng-warn-bg: rgba(180, 83, 9, 0.1);
+  --ng-block: #be123c;
+  --ng-block-bg: rgba(190, 18, 60, 0.1);
+  --ng-active: #0369a1;
+  --ng-active-bg: rgba(3, 105, 161, 0.11);
+  --ng-planned: #475569;
+  --ng-planned-bg: rgba(71, 85, 105, 0.1);
+
+  /* Member Accents — Light Mode */
+  --ng-group-db: #0369a1;
+  --ng-group-web: #4f46e5;
+  --ng-group-trust: #047857;
+  --ng-group-ops: #b45309;
+  --ng-group-ai: #6d28d9;
+  --ng-group-hub: #0e7490;
+
+  /* Terminal Surface (kept high-contrast obsidian in both themes for authentic CLI clarity) */
+  --ng-term-bg: #070c13;
+  --ng-term-header: #0d1622;
+  --ng-term-border: #1e2e42;
+  --ng-term-text: #e2ecf5;
+  --ng-term-muted: #93a7be;
+}
+
+html.dark {
+  color-scheme: dark;
+  --ng-bg: #060a0f;
+  --ng-surface: #0c121b;
+  --ng-surface-elevated: #111a27;
+  --ng-border: #1b2838;
+  --ng-border-strong: #2a3d54;
+  --ng-text: #eef6fc;
+  --ng-text-secondary: #cbd5e1;
+  --ng-text-muted: #94a3b8;
+  --ng-accent: #22d3ee;
+  --ng-accent-hover: #67e8f9;
+  --ng-accent-soft: rgba(34, 211, 238, 0.12);
+  --ng-accent-contrast: #041017;
+  --ng-grid-line: rgba(34, 211, 238, 0.06);
+  --ng-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+
+  /* CI Status Tokens — Dark Mode (WCAG 2.2 AA >= 4.5:1) */
+  --ng-pass: #34d399;
+  --ng-pass-bg: rgba(52, 211, 153, 0.13);
+  --ng-warn: #fbbf24;
+  --ng-warn-bg: rgba(251, 191, 36, 0.13);
+  --ng-block: #fb7185;
+  --ng-block-bg: rgba(251, 113, 133, 0.14);
+  --ng-active: #38bdf8;
+  --ng-active-bg: rgba(56, 189, 248, 0.14);
+  --ng-planned: #93a7be;
+  --ng-planned-bg: rgba(147, 167, 190, 0.13);
+
+  /* Member Accents — Dark Mode */
+  --ng-group-db: #38bdf8;
+  --ng-group-web: #818cf8;
+  --ng-group-trust: #10b981;
+  --ng-group-ops: #f59e0b;
+  --ng-group-ai: #a78bfa;
+  --ng-group-hub: #22d3ee;
+}
+
+@layer base {
+  html {
+    background-color: var(--ng-bg);
+    color: var(--ng-text);
+    font-family: "Be Vietnam Pro", "Be Vietnam Pro Fallback", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--ng-bg);
+    color: var(--ng-text);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Chakra Petch", "Chakra Petch Fallback", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--ng-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Utility classes driven by tokens — avoids inline style="" for strict CSP */
+.ng-surface {
+  background-color: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  box-shadow: var(--ng-shadow);
+}
+
+.ng-surface-flat {
+  background-color: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+}
+
+.ng-hero-grid {
+  background-image:
+    linear-gradient(to right, var(--ng-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ng-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.ng-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 6px;
+  background-color: var(--ng-accent);
+  color: var(--ng-accent-contrast);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.ng-btn-primary:hover {
+  background-color: var(--ng-accent-hover);
+}
+
+.ng-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.ng-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 6px;
+  background-color: var(--ng-surface);
+  color: var(--ng-text);
+  border: 1px solid var(--ng-border-strong);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+}
+
+.ng-btn-secondary:hover {
+  border-color: var(--ng-accent);
+  background-color: var(--ng-surface-elevated);
+}
+
+.ng-btn-secondary:active {
+  transform: scale(0.985);
+}
+
+/* Status badge variants */
+.ng-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ng-badge-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.ng-badge[data-status="available"] {
+  color: var(--ng-pass);
+  background-color: var(--ng-pass-bg);
+}
+.ng-badge[data-status="available"] .ng-badge-dot {
+  background-color: var(--ng-pass);
+}
+
+.ng-badge[data-status="beta"] {
+  color: var(--ng-warn);
+  background-color: var(--ng-warn-bg);
+}
+.ng-badge[data-status="beta"] .ng-badge-dot {
+  background-color: var(--ng-warn);
+}
+
+.ng-badge[data-status="in_progress"] {
+  color: var(--ng-active);
+  background-color: var(--ng-active-bg);
+}
+.ng-badge[data-status="in_progress"] .ng-badge-dot {
+  background-color: var(--ng-active);
+}
+
+.ng-badge[data-status="planned"] {
+  color: var(--ng-planned);
+  background-color: var(--ng-planned-bg);
+}
+.ng-badge[data-status="planned"] .ng-badge-dot {
+  background-color: var(--ng-planned);
+}
+
+/* Group accent top bar & text tokens */
+.ng-group-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.ng-group-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background-color: var(--group-accent, var(--ng-accent));
+}
+
+.ng-group-card:hover {
+  border-color: var(--group-accent, var(--ng-accent));
+}
+
+.ng-group-card[data-group="db"] {
+  --group-accent: var(--ng-group-db);
+}
+.ng-group-card[data-group="web"] {
+  --group-accent: var(--ng-group-web);
+}
+.ng-group-card[data-group="trust"] {
+  --group-accent: var(--ng-group-trust);
+}
+.ng-group-card[data-group="ops"] {
+  --group-accent: var(--ng-group-ops);
+}
+.ng-group-card[data-group="ai"] {
+  --group-accent: var(--ng-group-ai);
+}
+.ng-group-card[data-group="hub"] {
+  --group-accent: var(--ng-group-hub);
+}
+
+.ng-group-accent-text {
+  color: var(--group-accent, var(--ng-accent));
+}
+
+/* Native details FAQ styling */
+details.ng-faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.ng-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+details.ng-faq-item[open] .ng-faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Mobile menu details */
+details.ng-mobile-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.ng-mobile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Theme toggle icon visibility driven by html.dark */
+.ng-icon-sun {
+  display: none;
+}
+.ng-icon-moon {
+  display: block;
+}
+html.dark .ng-icon-sun {
+  display: block;
+}
+html.dark .ng-icon-moon {
+  display: none;
+}
+
+/* Subtle cursor blink in hero terminal (respects prefers-reduced-motion above) */
+@keyframes ng-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.ng-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background-color: #22d3ee;
+  animation: ng-blink 1.1s steps(1) infinite;
+}
