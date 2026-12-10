@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import niloSecurity from '../assets/brand/mascot/nilo-security.png';
+import niloMascot from '../assets/brand/mascot/nilo-mascot.png';
 import { formatDateVi, siteConfig } from '../lib/data';
 
 const title = 'Mô hình an toàn, quyền riêng tư & về dự án — nilgate';
@@ -27,25 +30,48 @@ const breadcrumbs = [
         <span class="text-[var(--ng-text)]">Bảo mật, Quyền riêng tư &amp; Về dự án</span>
       </nav>
 
-      <h1 class="font-display text-3xl font-bold leading-tight text-[var(--ng-text)] sm:text-5xl">
-        Mô hình an toàn, quyền riêng tư &amp; về nilgate
-      </h1>
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <h1 class="font-display text-3xl font-bold leading-tight text-[var(--ng-text)] sm:text-5xl">
+            Mô hình an toàn, quyền riêng tư &amp; về nilgate
+          </h1>
 
-      <!-- GEO-03 Answer-First paragraph -->
-      <p class="mt-4 max-w-[68ch] text-base leading-relaxed text-[var(--ng-text-secondary)]">
-        <strong class="text-[var(--ng-text)]">nilgate</strong> được thiết kế để chạy an toàn ngay trong CI mà không cần credential production và không gửi mã nguồn hay dữ liệu ra ngoài khi chưa opt-in. Mọi bản phát hành đều ký số bằng cosign, website dùng phân tích không cookie và được duy trì công khai bởi <code class="text-sm text-[var(--ng-accent)]">{siteConfig.maintainer.name}</code>.
-      </p>
+          <!-- GEO-03 Answer-First paragraph -->
+          <p class="mt-4 max-w-[68ch] text-base leading-relaxed text-[var(--ng-text-secondary)]">
+            <strong class="text-[var(--ng-text)]">nilgate</strong> được thiết kế để chạy an toàn ngay trong CI mà không cần credential production và không gửi mã nguồn hay dữ liệu ra ngoài khi chưa opt-in. Mọi bản phát hành đều ký số bằng cosign, website dùng phân tích không cookie và được duy trì công khai bởi <code class="text-sm text-[var(--ng-accent)]">{siteConfig.maintainer.name}</code>.
+          </p>
 
-      <div class="mt-6 flex flex-wrap gap-3 text-xs font-mono">
-        <a href="#mo-hinh-an-toan" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
-          #mo-hinh-an-toan
-        </a>
-        <a href="#quyen-rieng-tu" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
-          #quyen-rieng-tu
-        </a>
-        <a href="#gioi-thieu" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
-          #gioi-thieu
-        </a>
+          <div class="mt-6 flex flex-wrap gap-3 text-xs font-mono">
+            <a href="#mo-hinh-an-toan" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
+              #mo-hinh-an-toan
+            </a>
+            <a href="#quyen-rieng-tu" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
+              #quyen-rieng-tu
+            </a>
+            <a href="#gioi-thieu" class="rounded border border-[var(--ng-border)] bg-[var(--ng-surface)] px-3 py-1.5 text-[var(--ng-text-secondary)] hover:border-[var(--ng-accent)]">
+              #gioi-thieu
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center lg:col-span-4 lg:items-end">
+          <div class="flex flex-col items-center rounded-lg border border-[var(--ng-border-strong)] bg-[var(--ng-surface)] px-6 py-4">
+            <Image
+              src={niloSecurity}
+              alt="Nilo Security Sentinel cùng lá chắn năng lượng lục giác Signal Cyan"
+              width={210}
+              height={210}
+              format="webp"
+              loading="eager"
+              fetchpriority="high"
+              class="ng-nilo-float ng-nilo-shadow h-[184px] w-[184px] object-contain"
+            />
+            <div class="ng-nilo-ring -mt-2 h-3.5 w-36 rounded-full" aria-hidden="true"></div>
+            <span class="mt-2.5 font-mono text-[11px] font-semibold text-[var(--ng-accent)]">
+              NILO SENTINEL · ZERO PROD CREDENTIALS
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -156,10 +182,23 @@ const breadcrumbs = [
 
         <aside class="lg:col-span-5">
           <div class="ng-surface rounded-lg p-6">
-            <p class="font-mono text-xs text-[var(--ng-accent)]">NGƯỜI DUY TRÌ CÔNG KHAI</p>
-            <h3 class="mt-2 font-display text-2xl font-bold text-[var(--ng-text)]">
-              {siteConfig.maintainer.name}
-            </h3>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="font-mono text-xs text-[var(--ng-accent)]">NGƯỜI DUY TRÌ CÔNG KHAI</p>
+                <h3 class="mt-1.5 font-display text-2xl font-bold text-[var(--ng-text)]">
+                  {siteConfig.maintainer.name}
+                </h3>
+              </div>
+              <Image
+                src={niloMascot}
+                alt="Biểu tượng Nilo đồng hành cùng người duy trì koolmaster"
+                width={80}
+                height={80}
+                format="webp"
+                loading="lazy"
+                class="h-16 w-16 shrink-0 object-contain"
+              />
+            </div>
             <p class="mt-2 text-sm leading-relaxed text-[var(--ng-text-muted)]">
               Khởi xướng và duy trì hệ sinh thái mã nguồn mở nilgate. Mọi thảo luận thiết kế rule, báo nhầm và lộ trình đều công khai trên GitHub.
             </p>

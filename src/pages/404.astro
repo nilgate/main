@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import niloMascot from '../assets/brand/mascot/nilo-mascot.png';
+import nilo404 from '../assets/brand/mascot/nilo-404.png';
 
 const title = '404 — Không tìm thấy trang — nilgate';
 const description =
@@ -10,20 +10,26 @@ const description =
 
 <BaseLayout title={title} description={description} path="/404" noindex={true}>
   <section class="mx-auto flex max-w-[960px] flex-col items-center px-5 py-20 text-center sm:px-8 lg:py-24">
-    <Image
-      src={niloMascot}
-      alt="Nilo — linh vật cú gác cổng nilgate"
-      width={180}
-      height={180}
-      class="h-[170px] w-[170px] object-contain"
-    />
+    <div class="relative flex flex-col items-center">
+      <Image
+        src={nilo404}
+        alt="Nilo nghiêng đầu quét radar tìm kiếm trang 404 không tồn tại"
+        width={240}
+        height={240}
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        class="ng-nilo-float ng-nilo-shadow h-[210px] w-[210px] object-contain sm:h-[235px] sm:w-[235px]"
+      />
+      <div class="ng-nilo-ring -mt-2.5 h-4 w-44 rounded-full" aria-hidden="true"></div>
+    </div>
 
-    <p class="mt-4 font-mono text-sm font-semibold text-[var(--ng-accent)]">
-      EXIT 404 · NOT FOUND
+    <p class="mt-5 font-mono text-sm font-semibold text-[var(--ng-accent)]">
+      EXIT 404 · RADAR SCAN MISS
     </p>
 
     <h1 class="mt-2 font-display text-4xl font-bold text-[var(--ng-text)] sm:text-5xl">
-      Không tìm thấy trang này
+      Nilo quét hết radar mà không thấy trang này
     </h1>
 
     <p class="mt-4 max-w-[52ch] text-base text-[var(--ng-text-muted)]">

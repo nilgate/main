@@ -4,6 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import niloMascot from '../assets/brand/mascot/nilo-mascot.png';
+import niloWarn from '../assets/brand/mascot/nilo-warn.png';
+import niloBlock from '../assets/brand/mascot/nilo-block.png';
 import {
   faqData,
   getDefinitionLayer2,
@@ -82,6 +84,39 @@ const logoKeyMap: Record<string, 'db' | 'web' | 'trust' | 'ops' | 'ai' | 'hub'> 
   ai: 'ai',
   hub: 'hub',
 };
+
+const niloGateStates = [
+  {
+    tone: 'pass',
+    code: 'EXIT 0 · PASS',
+    title: 'Nilo PASS — Cổng thông qua',
+    detail:
+      'Không phát hiện vi phạm mức chặn; báo cáo bằng chứng EvidenceReport được ghi kèm policyDigest để truy vết minh bạch.',
+    img: niloMascot,
+    alt: 'Linh vật Nilo trạng thái PASS với mắt kính phát sáng Signal Cyan',
+    badgeClass: 'text-[#34d399] bg-[#34d399]/15 border-[#34d399]/35',
+  },
+  {
+    tone: 'warn',
+    code: 'EXIT 0 · WARN',
+    title: 'Nilo WARN — Cảnh báo advisory',
+    detail:
+      'Mặc định zero-config & advisory-first: báo rõ dòng rủi ro, ước lượng tác động và gợi ý sửa an toàn ngay trên PR mà chưa phá pipeline.',
+    img: niloWarn,
+    alt: 'Linh vật Nilo trạng thái WARN với mắt kính vàng hổ phách tập trung soi lỗi',
+    badgeClass: 'text-[#fbbf24] bg-[#fbbf24]/15 border-[#fbbf24]/35',
+  },
+  {
+    tone: 'block',
+    code: 'EXIT 1 / 2 · BLOCK',
+    title: 'Nilo BLOCK — Chốt cổng dừng merge',
+    detail:
+      'Khi bật chặn theo từng rule: exit 1 khi vi phạm policy, exit 2 khi lỗi thực thi/cấu hình (ưu tiên 2 > 1 > 3 > 0) để không bỏ lọt.',
+    img: niloBlock,
+    alt: 'Linh vật Nilo trạng thái BLOCK với đôi cánh giáp bung mở chặn cổng và mắt kính đỏ',
+    badgeClass: 'text-[#fb7185] bg-[#fb7185]/15 border-[#fb7185]/35',
+  },
+];
 ---
 
 <BaseLayout
@@ -130,8 +165,42 @@ const logoKeyMap: Record<string, 'db' | 'web' | 'trust' | 'ops' | 'ai' | 'hub'> 
           </div>
         </div>
 
-        <!-- Right static HTML terminal (F-02: 100% readable without JS, honestly labeled v0.1 design) -->
-        <div class="min-w-0 lg:col-span-6">
+        <!-- Right showcase: Nilo Sentinel Mascot + static HTML terminal (F-02) -->
+        <div class="min-w-0 space-y-4 lg:col-span-6">
+          <!-- Nilo Sentinel Hero Banner -->
+          <div class="relative overflow-hidden rounded-lg border border-[var(--ng-border-strong)] bg-[var(--ng-surface)] px-5 py-4">
+            <div
+              class="ng-nilo-hero-glow pointer-events-none absolute -top-10 right-6 h-40 w-40 rounded-full opacity-30 blur-3xl"
+              aria-hidden="true"
+            ></div>
+            <div class="relative flex flex-col items-center gap-4 sm:flex-row">
+              <div class="relative flex shrink-0 flex-col items-center">
+                <Image
+                  src={niloMascot}
+                  alt="Nilo — linh vật cú gác cổng Cyber Sentinel của nilgate"
+                  width={180}
+                  height={180}
+                  format="webp"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="ng-nilo-float ng-nilo-shadow relative z-10 h-[142px] w-[142px] object-contain sm:h-[156px] sm:w-[156px]"
+                />
+                <div class="ng-nilo-ring -mt-2.5 h-3.5 w-32 rounded-full" aria-hidden="true"></div>
+              </div>
+              <div class="min-w-0 text-center sm:text-left">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ng-accent)]">
+                  nilo · cyber sentinel owl
+                </p>
+                <p class="mt-1 font-display text-lg font-bold leading-snug text-[var(--ng-text)]">
+                  Linh vật gác cổng soi từng PR trước khi lên production
+                </p>
+                <p class="mt-1.5 text-xs leading-relaxed text-[var(--ng-text-muted)]">
+                  Phản hồi trực tiếp theo mã thoát CI (<span class="font-mono text-[var(--ng-text)]">PASS / WARN / BLOCK</span>) kèm báo cáo bằng chứng kiểm toán được.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div class="overflow-hidden rounded-lg border border-[var(--ng-term-border)] bg-[var(--ng-term-bg)] shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ng-term-border)] bg-[var(--ng-term-header)] px-4 py-2.5 font-mono text-xs">
               <div class="flex items-center gap-2">
@@ -220,6 +289,48 @@ const logoKeyMap: Record<string, 'db' | 'web' | 'trust' | 'ops' | 'ai' | 'hub'> 
             </p>
           </div>
         ))}
+      </div>
+
+      <!-- Nilo 3-State Gate Sentinel Trio (PASS / WARN / BLOCK) -->
+      <div class="mt-10 border-t border-[var(--ng-border)] pt-8">
+        <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-display text-lg font-bold text-[var(--ng-text)]">
+            3 trạng thái cổng kiểm chứng cùng Nilo
+          </h3>
+          <span class="font-mono text-xs text-[var(--ng-text-muted)]">
+            Thứ tự ưu tiên exit code: 2 &gt; 1 &gt; 3 &gt; 0
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {niloGateStates.map((state) => (
+            <article class="flex flex-col items-center rounded-lg border border-[var(--ng-border)] bg-[var(--ng-surface)] p-5 text-center transition-colors hover:border-[var(--ng-border-strong)]">
+              <div
+                class="ng-nilo-stage mb-4 flex w-full justify-center rounded-md border border-[var(--ng-border)] bg-[#060a0f] py-4"
+                data-tone={state.tone}
+              >
+                <Image
+                  src={state.img}
+                  alt={state.alt}
+                  width={160}
+                  height={160}
+                  format="webp"
+                  loading="lazy"
+                  class="ng-nilo-shadow h-[140px] w-[140px] object-contain"
+                />
+              </div>
+              <span class={`inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${state.badgeClass}`}>
+                {state.code}
+              </span>
+              <h4 class="mt-2.5 font-display text-base font-bold text-[var(--ng-text)]">
+                {state.title}
+              </h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ng-text-muted)]">
+                {state.detail}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -553,12 +664,14 @@ const logoKeyMap: Record<string, 'db' | 'web' | 'trust' | 'ops' | 'ai' | 'hub'> 
               <Image
                 src={niloMascot}
                 alt="Nilo — linh vật cú gác cổng Cyber Sentinel của nilgate"
-                width={210}
-                height={210}
+                width={230}
+                height={230}
+                format="webp"
                 loading="lazy"
-                class="h-[190px] w-[190px] object-contain sm:h-[210px] sm:w-[210px]"
+                class="ng-nilo-float ng-nilo-shadow h-[200px] w-[200px] object-contain sm:h-[224px] sm:w-[224px]"
               />
-              <span class="mt-1 font-mono text-[11px] text-[var(--ng-text-muted)]">
+              <div class="ng-nilo-ring -mt-2 h-4 w-40 rounded-full" aria-hidden="true"></div>
+              <span class="mt-2 font-mono text-[11px] text-[var(--ng-text-muted)]">
                 nilo · cyber sentinel owl
               </span>
             </div>
